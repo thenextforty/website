@@ -1,0 +1,7 @@
+# Deploy the approved pull request
+
+Run this workflow only when the contributor explicitly asks to deploy. Run `python3 .agents/workflows/website.py inspect-deploy` from the repository root. Inspect the displayed pull request and its change list using GitHub. Show the pull request URL, full head commit and a plain-language summary. Ask explicitly if the contributor approves merging that revision into live `main`, and wait for a separate affirmative response.
+
+After approval, run `python3 .agents/workflows/website.py deploy --approved -- PR_NUMBER HEAD_SHA` with the displayed number and full commit ID. If the revision, PR, worktree, or GitHub review state blocks the merge, explain the blocker. If the revision changed, show the updated proposal and obtain fresh approval. Never use an administrative override or queue a merge for later.
+
+Report the merge result and the Pages status separately. After a confirmed merge, the command follows the production commit's Pages run for a bounded time. If Pages is still pending, continue with `python3 .agents/workflows/website.py pages -- MERGE_SHA` using the production commit printed by the merge command. Use the reported Actions link for ongoing checks or a failed run. Verify the live URL and affected routes after Pages confirms success, without sending external submissions. If the merge outcome is uncertain, check the pull request on GitHub before any retry.
