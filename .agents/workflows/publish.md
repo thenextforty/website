@@ -1,0 +1,7 @@
+# Publish a feature for review
+
+Run this workflow only when the contributor explicitly asks to publish. From the repository root, run `python3 .agents/workflows/website.py inspect-publish` to verify the branch and origin, refresh the production base, and list the proposed changes. Inspect the diff and pending changes. State the files and a plain-language summary before publishing. If the intended edits are unclear, ask which ones belong in the pull request. If existing commits contain unrelated changes, stop and explain.
+
+If edits need a commit, stage only the agreed file paths and commit only those paths. Use literal, repository-relative arguments after `--` and use `git --literal-pathspecs add -A --` and `git --literal-pathspecs commit --only -m MESSAGE --` with those paths. Review the changes in each file first and pause if the same file contains mixed changes or a staged version that differs from the reviewed worktree version. Leave unrelated local files and staged changes alone.
+
+Review the resulting committed diff. Use `python3 .agents/workflows/website.py publish -- HEAD_SHA PR_TITLE PR_BODY` with the reviewed full commit ID and a short, factual pull request title and body. Pass each value as a literal argument. Report the pull request link and explain that deploy is the step that makes changes live. If the push succeeded but pull request creation failed, rerun publish for that same revision after resolving the error. Preserve local work on any rejection.
